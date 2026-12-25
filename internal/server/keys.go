@@ -339,12 +339,12 @@ type KeyInfo struct {
 	Accepted      uint64   `json:"accepted"`
 	Rejected      uint64   `json:"rejected"`
 	// Monthly usage and derived state.
-	Month         string  `json:"month,omitempty"`
-	UsedTokens    int64   `json:"used_tokens"`
-	UsedCostUSD   float64 `json:"used_cost_usd"`
-	QuotaRejected uint64  `json:"quota_rejected,omitempty"`
-	Expired       bool    `json:"expired,omitempty"`
-	QuotaExhausted bool   `json:"quota_exhausted,omitempty"`
+	Month          string  `json:"month,omitempty"`
+	UsedTokens     int64   `json:"used_tokens"`
+	UsedCostUSD    float64 `json:"used_cost_usd"`
+	QuotaRejected  uint64  `json:"quota_rejected,omitempty"`
+	Expired        bool    `json:"expired,omitempty"`
+	QuotaExhausted bool    `json:"quota_exhausted,omitempty"`
 	// Completed / SuccessRate / AvgDurationMs come from the request recorder
 	// (joined by name in statusSnapshot).
 	Completed     int64   `json:"completed"`
