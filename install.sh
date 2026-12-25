@@ -28,6 +28,7 @@ LISTEN=""
 API_KEY=""
 ASSUME_YES=0
 COMMAND=""
+LOG_LINES=""
 PKG=""
 
 UNIT="/etc/systemd/system/${SERVICE_NAME}.service"
