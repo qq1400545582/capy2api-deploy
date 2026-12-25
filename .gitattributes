@@ -9,8 +9,10 @@
 
 # Binary assets must never be line-ending converted.
 *.png binary
-# Windows one-click package: keep the shipped exe byte-exact.
+# Windows one-click package: keep the shipped exe byte-exact, and keep the
+# .bat scripts CRLF both in the repo and on checkout.
 windows/capy2api.exe binary
+windows/*.bat text eol=crlf
 *.jpg binary
 *.webp binary
 *.ico binary
