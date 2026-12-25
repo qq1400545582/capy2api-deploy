@@ -1,0 +1,37 @@
+[Unit]
+Description=capy2api gateway (Capy free models, OpenAI/Anthropic compatible)
+Documentation=https://github.com/zuiyi233/capy2api
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=capy2api
+Group=capy2api
+WorkingDirectory=/opt/capy2api
+ExecStart=/opt/capy2api/capy2api -config /opt/capy2api/config.json
+Restart=on-failure
+RestartSec=5s
+
+# --- 安全沙箱 ---
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+
+# 面板要写 config.json / auths，且 Config.Save 用同目录临时文件 + rename，
+# 所以父目录 /opt/capy2api 本身也必须可写（否则面板保存报 read-only file system）。
+ReadWritePaths=/opt/capy2api /opt/capy2api/auths /opt/capy2api/data
+
+[Install]
+WantedBy=multi-user.target

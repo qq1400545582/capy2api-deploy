@@ -1,0 +1,5 @@
+# Caddyfile 示例：把 https://你的域名 反代到本机 capy2api
+# 也可以直接运行： sudo bash install-caddy.sh 你的域名
+你的域名 {
+	reverse_proxy 127.0.0.1:8791
+}

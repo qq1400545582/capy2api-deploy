@@ -1,0 +1,112 @@
+{
+  "listen": "127.0.0.1:8791",
+  "api_key": "sk-capy-REPLACE-WITH-RANDOM-HEX",
+  "api_keys": [
+    {
+      "name": "alice",
+      "key": "sk-capy-u-REPLACE-WITH-RANDOM-HEX",
+      "rpm": 60,
+      "max_concurrent": 4,
+      "models": ["deepseek/*", "zai/*", "particle/*"],
+      "disabled": false,
+      "monthly_tokens": 50000000,
+      "monthly_cost_usd": 5,
+      "expires_at": "2027-01-01T00:00:00Z"
+    }
+  ],
+  "auth_dir": "./auths",
+  "data_dir": "./data",
+  "pricing": {
+    "deepseek/*": { "input": 0.0, "output": 0.0 },
+    "zai/*": { "input": 0.0, "output": 0.0 },
+    "default": { "input": 0.0, "output": 0.0 }
+  },
+
+  "server": {
+    "read_timeout": "5m0s",
+    "max_body_mb": 32,
+    "heartbeat_interval": "10s",
+    "reasoning_as_content": true
+  },
+
+  "clerk": {
+    "frontend_api": "https://clerk.capy.ai",
+    "publishable_key": "pk_live_Y2xlcmsuY2FweS5haSQ",
+    "origin": "capy://app"
+  },
+
+  "api": {
+    "base": "https://api.capy.ai",
+    "prefix": "/app",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Capy/0.10.0 Chrome/156.0.8078.80 Electron/45.2.3 Safari/537.36",
+    "client_id": "",
+    "client_surface": "desktop",
+    "client_features": "message-edit,visual,ads-models",
+    "timezone": "UTC"
+  },
+
+  "pool": {
+    "strategy": "weighted_random",
+    "max_in_flight": 2,
+    "session_sticky": true,
+    "sticky_ttl": "30m0s",
+    "queue_max": 32,
+    "queue_timeout": "20s",
+    "session_max": 2000,
+    "adaptive": true,
+    "default_session": "",
+    "force_default_session": false,
+    "sticky_wait_timeout": "1.5s",
+    "session_persist": true,
+    "cache_affinity": true
+  },
+
+  "upstream": {
+    "timeout": "5m0s",
+    "header_timeout": "30s",
+    "default_model": "",
+    "default_delivery": "queue",
+    "max_prompt_chars": 800000,
+    "max_rotate": 3,
+    "poll_interval": "1.2s",
+    "turn_timeout": "10m0s",
+    "request_timeout": "3m0s",
+    "plain_text_directive": true,
+    "first_token_timeout": "120s",
+    "poll_stall_limit": 24,
+    "send_via": "app",
+    "system_change_action": "rebuild",
+    "cache_metrics": true,
+    "compact_warn_tokens": 300000,
+    "usage_fetch_timeout": "4s"
+  },
+
+  "models": {
+    "ads_only": true,
+    "allow": null,
+    "hidden": null,
+    "allow_unknown": false
+  },
+
+  "log": {
+    "archive": false,
+    "retention_days": 7,
+    "max_mb": 64
+  },
+
+  "device_tunnel": {
+    "enabled": true,
+    "allow_bash": false,
+    "worktree_base": "/opt/capy2api/data/worktrees",
+    "randomize_name": true,
+    "worktree_ttl": "24h0m0s",
+    "worktree_max_mb": 1024
+  },
+
+  "realtime": {
+    "enabled": true,
+    "url": "wss://realtime-production.cloud.capy.ai/realtime",
+    "persistent": true,
+    "terminal_only_models": ["deepseek/"]
+  }
+}
