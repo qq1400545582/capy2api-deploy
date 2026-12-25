@@ -4,6 +4,9 @@
 auths/
 data/
 config.json
+# The Windows one-click package ships a ready-to-use config.json (no real
+# credentials in it); runtime configs elsewhere stay ignored.
+!windows/config.json
 _test/
 dist/
 
@@ -26,8 +29,11 @@ capture/__pycache__/
 scripts/.local-secrets
 
 # ---- build artifacts --------------------------------------------------------
+# The Windows one-click package ships a prebuilt exe under windows/; other
+# stray builds stay ignored.
 *.exe
 *.exe~
+!windows/capy2api.exe
 capy2api
 capy2api-verify
 capy2api-import

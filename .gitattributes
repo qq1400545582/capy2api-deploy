@@ -9,6 +9,8 @@
 
 # Binary assets must never be line-ending converted.
 *.png binary
+# Windows one-click package: keep the shipped exe byte-exact.
+windows/capy2api.exe binary
 *.jpg binary
 *.webp binary
 *.ico binary

@@ -73,6 +73,26 @@ sudo bash install.sh          # 彩色菜单，按数字选择
 
 ---
 
+## 💻 本地版（Windows 一键启动包）
+
+不想上服务器？直接用仓库里的 [`windows/`](windows/) 目录，双击 `start.bat` 即可在本机运行：
+
+```
+windows/
+├─ start.bat        一键启动（检查配置→端口→代理→启动→等健康检查→开面板）
+├─ stop.bat         停止服务
+├─ capy2api.exe     Windows 版网关主程序（预编译，含全部功能）
+├─ config.json      配置（listen 0.0.0.0:8791、时区 Asia/Shanghai、max_prompt_chars 800000）
+├─ proxy.txt        出站代理（可选，第一行非 # 生效）
+└─ 使用说明.md      详细使用文档
+```
+
+**使用方法**：把 `windows/` 目录（或 Release 里的 `capy2api-一键启动包-zuiyi-win64.zip`）完整下载/解压到任意目录 → 双击 `start.bat` → 浏览器打开 `http://127.0.0.1:8791/panel/` → 用主 API Key 登录 → 「账号登录」用 Capy 邮箱 + 验证码登录 → 看到「设备在线」后，客户端 Base URL 填 `http://127.0.0.1:8791/v1`。
+
+> 国内直连只有 `particle/particle-1` 可用；`deepseek`/`glm` 的 `-ads` 模型需在 `proxy.txt` 填六国（美/加/英/澳/新/爱）代理，并把 `config.json` 的 `api.timezone` 改成对应时区（IP 与时区必须一致）。详见 [`windows/使用说明.md`](windows/使用说明.md)。
+
+---
+
 ## 能做什么
 
 - `POST /v1/chat/completions` —— OpenAI Chat Completions，流式与非流式，UTF-8 无损
